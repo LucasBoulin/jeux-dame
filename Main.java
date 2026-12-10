@@ -118,15 +118,14 @@ public class Main {
     public static void verifierSiNegatif(int jouer){
         Scanner sc = new Scanner(System.in);
 
-        while (jouer <= 0 || jouer > 10 ) {
+        while (jouer < 0 || jouer > 10 ) {
             System.out.println("retaper");
             jouer = sc.nextInt();
         }
     }
     public static void bougepion(int Plateau[][]){
         Scanner sc = new Scanner(System.in);
-        changertour(Plateau ,  1) ;
-        int pioncolonnejouer, pionlignejouer, colonejouer, lignejouer,;
+        int pioncolonnejouer, pionlignejouer, colonejouer, lignejouer;
 
         System.out.println("entrer le pion que vous jouer : ");
 
@@ -137,11 +136,20 @@ public class Main {
         System.out.println("deuxieme chiffre = ligne");
         pionlignejouer =  sc.nextInt();
         verifierSiNegatif(pionlignejouer);
-
         int pion  = Plateau[pioncolonnejouer][pionlignejouer];
-        if (pion == 1) {
-            while (pion )
+        System.out.println(pion);
+        while (pion != 1) {
+            System.out.println("Réessayer, Tour aux noirs");
+
+            System.out.println("premier chiffre = colonne");
+            pioncolonnejouer = sc.nextInt();
+            verifierSiNegatif(pioncolonnejouer);
+
+            System.out.println("deuxieme chiffre = ligne");
+            pionlignejouer =  sc.nextInt();
+            verifierSiNegatif(pionlignejouer);
         }
+
 
         System.out.println("entrer oû vous voulez jouer");
 
@@ -153,7 +161,9 @@ public class Main {
         lignejouer = sc.nextInt();
         verifierSiNegatif(lignejouer);
 
-
+        bougerPionNoir(Plateau , pioncolonnejouer , pionlignejouer , colonejouer , lignejouer ) ;
+    }
+    public static void bougerPionNoir(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
 
         if(lignejouer == 9 && colonejouer == 9){ // verifie si il est en 9 9 si 9 9 alors il verifie que si il y a un 1 sur le 8 8 pour pas que le
             if(Plateau[lignejouer-1][colonejouer-1] == 1){
@@ -194,13 +204,52 @@ public class Main {
 
 
         }
+    }
+
+    public static void bougerPionblanc(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
+
+        if(lignejouer == 9 && colonejouer == 9){ // verifie si il est en 9 9 si 9 9 alors il verifie que si il y a un 1 sur le 8 8 pour pas que le
+            if(Plateau[lignejouer-1][colonejouer-1] == 2){
+                Plateau[lignejouer][colonejouer] = 2 ;
+                Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
+            }
+            else {
+                System.out.println("ERREUR");
+            }
+        }
+        else if(lignejouer == 0 && colonejouer == 0){
+            if(Plateau[pionlignejouer+1][pioncolonnejouer+1] == 2){
+                Plateau[lignejouer][colonejouer] = 2 ;
+                Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
+            }
+            else {
+                System.out.println("ERREUR");
+            }
+        }
+        else if (lignejouer == 0) {
+            if(Plateau[pionlignejouer+1][pioncolonnejouer+1] == 2 || Plateau[pionlignejouer+1][pioncolonnejouer-1] == 2){
+                Plateau[lignejouer][colonejouer] = 2 ;
+                Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
+            }
+            else {
+                System.out.println("ERREUR");
+            }
+        }
+        else if (Plateau[lignejouer-1][colonejouer-1] == 2 ||Plateau[lignejouer-1][colonejouer+1] == 2 ){
+            if ((colonejouer+1 == pioncolonnejouer || colonejouer - 1 == pioncolonnejouer) && pionlignejouer == lignejouer-1  ){
+                Plateau[lignejouer][colonejouer] = 2 ;
+                Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
+            }
+            else {
+                System.out.println("ERREUR");
+            }
 
 
 
-
-
+        }
     }
 
 
-
 }
+
+
