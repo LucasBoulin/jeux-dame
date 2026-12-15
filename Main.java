@@ -29,6 +29,7 @@ public class Main {
 
 
     }
+
 // affiche le plateau de jeu de dame
     public static void affichagePlateau(int Plateau[][]) {
 
@@ -129,6 +130,7 @@ public class Main {
             System.out.println("retaper");
             jouer = sc.nextInt();
         }
+        
     }
 
     public static void bougepion(int Plateau[][], int tour ){
@@ -206,7 +208,8 @@ public class Main {
             tour = 1;
 
         }
-
+        
+    
 
     }
     public static void bougerPionNoir(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
@@ -309,6 +312,26 @@ public class Main {
             bougepion(Plateau, 2 );
 
         }
+    }
+
+    public static boolean gagner(int Plateau[][]){
+        boolean gagnerNoir = true;
+        boolean gagnerBlanc = true;
+
+        for (int ligne = 0; ligne < Plateau.length; ligne++) {
+            for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
+                if (Plateau[ligne][colonne] == 1) {
+                    gagnerBlanc = false;
+                }
+              
+
+                if (Plateau[ligne][colonne] == 2) {
+                    gagnerNoir = false;
+                }
+                
+            }
+        }
+       return gagnerNoir && gagnerBlanc; 
     }
 
 
