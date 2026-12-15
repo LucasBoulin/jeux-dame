@@ -270,7 +270,7 @@ public class Main {
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
             else {
-                System.out.println("ERREUR");
+                System.out.println("ERREUR 5 ");
                 bougepion(Plateau, 2 );
             }
         }
@@ -280,7 +280,7 @@ public class Main {
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
             else {
-                System.out.println("ERREUR");
+                System.out.println("ERREUR 4 ");
                 bougepion(Plateau, 2 );
             }
         }
@@ -290,7 +290,7 @@ public class Main {
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
             else {
-                System.out.println("ERREUR");
+                System.out.println("ERREUR 3 ");
                 bougepion(Plateau, 2 );
             }
         }
@@ -300,7 +300,7 @@ public class Main {
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
             else {
-                System.out.println("ERREUR");
+                System.out.println("ERREUR 1 ");
                 bougepion(Plateau, 2 );
             }
 
@@ -308,10 +308,11 @@ public class Main {
 
         }
         else{
-            System.out.println("ERREUR");
+            System.out.println("ERREUR 2 ");
             bougepion(Plateau, 2 );
 
         }
+
     }
 
     public static boolean gagner(int Plateau[][]){
@@ -332,6 +333,13 @@ public class Main {
             }
         }
        return gagnerNoir && gagnerBlanc; 
+    }
+    
+    public static boolean caseOccupe(int Plateau[][], int ligne, int colonne) {
+        if (Plateau[ligne][colonne] == 1 || Plateau[ligne][colonne] == 2) {
+            return true;
+        }
+        return false;
     }
 
 
