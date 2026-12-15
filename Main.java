@@ -4,23 +4,30 @@ public class Main {
     public static final String RESET = "\u001B[0m";
     public static final String brown = "\u001B[38;5;94m";
     public static final String beige = "\u001B[38;5;137m";
-    public static final String noir = "\u001B[30m";
+    public static final String noir = "\u001B[0m";
     public static final String blanc = "\u001B[97m";
+    public static final String bleu = "\u001B[34m";
 
     public static void main(String[] args) {
         int Plateau[][];
+        int tour = 1 ;
         Plateau = new int[10][10];
 
         System.out.println("------------------------------");
         System.out.println("Le jeu de dames français ");
-        System.out.println("si 1 = pions noir  et si 11 = dame noir ");
+        System.out.println("si 1 = pions bleu  et si 11 = dame noir ");
         System.out.println("si 2 = pions blanc et si 22 = dame blanc ");
         System.out.println("------------------------------");
         pionsdebut(Plateau);
 
         affichagePlateau(Plateau);
-        bougepion(Plateau);
+        bougepion(Plateau, tour );
         affichagePlateau(Plateau);
+        //mantenant au blanc
+        tour = 2 ;
+        bougepion(Plateau, tour );
+
+
     }
 // affiche le plateau de jeu de dame
     public static void affichagePlateau(int Plateau[][]) {
@@ -38,7 +45,7 @@ public class Main {
             for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
                 
                 if (Plateau[ligne][colonne] == 1) { // si il voit un piont avec 1 il le nais en noir
-                    System.out.print(noir + Plateau[ligne][colonne] + "  " + RESET);
+                    System.out.print(bleu + Plateau[ligne][colonne] + "  " + RESET);
 
                 } else if (Plateau[ligne][colonne] == 2) { // si il voit un piont avec 2 il le nais en blanc
                     System.out.print(blanc + Plateau[ligne][colonne] + "  " + RESET);
@@ -123,45 +130,84 @@ public class Main {
             jouer = sc.nextInt();
         }
     }
-    public static void bougepion(int Plateau[][]){
+
+    public static void bougepion(int Plateau[][], int tour ){
         Scanner sc = new Scanner(System.in);
         int pioncolonnejouer, pionlignejouer, colonejouer, lignejouer;
 
         System.out.println("entrer le pion que vous jouer : ");
 
-        System.out.println("premier chiffre = colonne");
+        System.out.println("premier chiffre = ligne");
         pioncolonnejouer = sc.nextInt();
         verifierSiNegatif(pioncolonnejouer);
 
-        System.out.println("deuxieme chiffre = ligne");
+        System.out.println("deuxieme chiffre = colonne");
         pionlignejouer =  sc.nextInt();
         verifierSiNegatif(pionlignejouer);
-        int pion  = Plateau[pioncolonnejouer][pionlignejouer];
-        System.out.println(pion);
-        while (pion != 1) {
-            System.out.println("Réessayer, Tour aux noirs");
 
-            System.out.println("premier chiffre = colonne");
-            pioncolonnejouer = sc.nextInt();
-            verifierSiNegatif(pioncolonnejouer);
 
-            System.out.println("deuxieme chiffre = ligne");
-            pionlignejouer =  sc.nextInt();
-            verifierSiNegatif(pionlignejouer);
+        if (tour == 1) {
+            int pion = Plateau[pioncolonnejouer][pionlignejouer];
+            System.out.println(pion);
+            while (pion != 1) {
+                System.out.println("Réessayer, Tour aux noirs");
+
+                System.out.println("premier chiffre = ligne");
+                pioncolonnejouer = sc.nextInt();
+                verifierSiNegatif(pioncolonnejouer);
+
+                System.out.println("deuxieme chiffre = colonne");
+                pionlignejouer = sc.nextInt();
+                verifierSiNegatif(pionlignejouer);
+                pion = Plateau[pioncolonnejouer][pionlignejouer];
+            }
+
+
+            System.out.println("entrer oû vous voulez jouer");
+
+            System.out.println("premier chiffre = ligne");
+            colonejouer = sc.nextInt();
+            verifierSiNegatif(colonejouer);
+
+            System.out.println("deuxieme chiffre = colonne");
+            lignejouer = sc.nextInt();
+            verifierSiNegatif(lignejouer);
+            bougerPionNoir(Plateau ,pioncolonnejouer, pionlignejouer ,colonejouer , lignejouer  );
+            tour = 2;
+            
+        }
+        else if (tour == 2) {
+            int pion = Plateau[pioncolonnejouer][pionlignejouer];
+            System.out.println(pion);
+            while (pion != 2) {
+                System.out.println("Réessayer, Tour aux blancs");
+
+                System.out.println("premier chiffre = ligne");
+                pioncolonnejouer = sc.nextInt();
+                verifierSiNegatif(pioncolonnejouer);
+
+                System.out.println("deuxieme chiffre = colonne");
+                pionlignejouer = sc.nextInt();
+                verifierSiNegatif(pionlignejouer);
+                pion = Plateau[pioncolonnejouer][pionlignejouer];
+            }
+
+
+            System.out.println("entrer oû vous voulez jouer");
+
+            System.out.println("premier chiffre = ligne");
+            colonejouer = sc.nextInt();
+            verifierSiNegatif(colonejouer);
+
+            System.out.println("deuxieme chiffre = colonne");
+            lignejouer = sc.nextInt();
+            verifierSiNegatif(lignejouer);
+            bougerPionblanc(Plateau ,pioncolonnejouer, pionlignejouer ,colonejouer , lignejouer  );
+            tour = 1;
+
         }
 
 
-        System.out.println("entrer oû vous voulez jouer");
-
-        System.out.println("premier chiffre = colonne");
-        colonejouer = sc.nextInt();
-        verifierSiNegatif(colonejouer);
-
-        System.out.println("deuxieme chiffre = ligne");
-        lignejouer = sc.nextInt();
-        verifierSiNegatif(lignejouer);
-
-        bougerPionNoir(Plateau , pioncolonnejouer , pionlignejouer , colonejouer , lignejouer ) ;
     }
     public static void bougerPionNoir(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
 
@@ -172,6 +218,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 1 );
             }
         }
         else if(lignejouer == 0 && colonejouer == 0){
@@ -181,6 +228,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 1 );
             }
         }
         else if (lignejouer == 0) {
@@ -190,6 +238,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 1 );
             }
         }
         else if (Plateau[lignejouer-1][colonejouer-1] == 1 ||Plateau[lignejouer-1][colonejouer+1] == 1 ){
@@ -199,10 +248,14 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 1 );
             }
 
 
 
+        }
+        else {
+            System.out.println("ERREUR");
         }
     }
 
@@ -215,6 +268,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 2 );
             }
         }
         else if(lignejouer == 0 && colonejouer == 0){
@@ -224,6 +278,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 2 );
             }
         }
         else if (lignejouer == 0) {
@@ -233,6 +288,7 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 2 );
             }
         }
         else if (Plateau[lignejouer-1][colonejouer-1] == 2 ||Plateau[lignejouer-1][colonejouer+1] == 2 ){
@@ -242,14 +298,18 @@ public class Main {
             }
             else {
                 System.out.println("ERREUR");
+                bougepion(Plateau, 2 );
             }
 
 
+
+        }
+        else{
+            System.out.println("ERREUR");
+            bougepion(Plateau, 2 );
 
         }
     }
 
 
 }
-
-
