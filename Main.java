@@ -294,7 +294,7 @@ public class Main {
                 bougepion(Plateau, 2 );
             }
         }
-        else if (Plateau[lignejouer-1][colonejouer+1] == 2 ||Plateau[lignejouer-1][colonejouer+1] == 2 ){
+        else if (Plateau[lignejouer+1][colonejouer-1] == 2 ||Plateau[lignejouer+1][colonejouer+1] == 2 ){
             if ((colonejouer+1 == pioncolonnejouer || colonejouer - 1 == pioncolonnejouer) && pionlignejouer == lignejouer-1  ){
                 Plateau[lignejouer][colonejouer] = 2 ;
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
