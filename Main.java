@@ -19,13 +19,29 @@ public class Main {
         System.out.println("si 2 = pions blanc et si 22 = dame blanc ");
         System.out.println("------------------------------");
         pionsdebut(Plateau);
+        affichagePlateau(Plateau);
 
-        affichagePlateau(Plateau);
-        bougepion(Plateau, tour );
-        affichagePlateau(Plateau);
-        //mantenant au blanc
-        tour = 2 ;
-        bougepion(Plateau, tour );
+        while (gagner(Plateau) == 0) {
+            bougepion(Plateau, tour);
+            affichagePlateau(Plateau);
+
+            // On alterne le tour entre 1 (noirs) et 2 (blancs)
+            if (tour == 1) {
+                tour = 2;
+            } else {
+                tour = 1;
+            }
+        }
+
+       
+        switch (gagner(Plateau)) {
+            case 1:
+                System.out.println("Les noirs ont gagné !");
+                break;
+            case 2:
+                System.out.println("Les blancs ont gagné !");
+                break;
+        }
 
 
     }
@@ -123,7 +139,7 @@ public class Main {
 
         }
     }
-    public static void verifierSiNegatif(int jouer){
+    public static void verifierSiNegatif(int jouer){ // verifie si le chiffre est negatif ou superieur a 10 
         Scanner sc = new Scanner(System.in);
 
         while (jouer < 0 || jouer > 10 ) {
@@ -147,6 +163,11 @@ public class Main {
         pioncolonne =  sc.nextInt();
         verifierSiNegatif(pioncolonne);
 
+        if (Plateau[pionligne][pioncolonne] == 1 || Plateau[pionligne][pioncolonne] == 2) {
+            
+        }
+
+        
 
         if (tour == 1) {
             int pion = Plateau[pionligne][pioncolonne];
@@ -168,13 +189,28 @@ public class Main {
             System.out.println("entrer oû vous voulez jouer");
 
             System.out.println("premier chiffre = ligne");
+            lignejouer = sc.nextInt();
+            verifierSiNegatif(lignejouer);
+
+            System.out.println("deuxieme chiffre = colonne");
             colonejouer = sc.nextInt();
             verifierSiNegatif(colonejouer);
 
-            System.out.println("deuxieme chiffre = colonne");
-            lignejouer = sc.nextInt();
-            verifierSiNegatif(lignejouer);
-            bougerPionNoir(Plateau ,pionligne, pioncolonne ,colonejouer , lignejouer  );
+            while  ( Plateau[pionligne][pioncolonne] == 1) {
+                System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
+                System.out.println("entrer oû vous voulez jouer");
+
+                System.out.println("premier chiffre = ligne");
+                lignejouer = sc.nextInt();
+                verifierSiNegatif(lignejouer);
+
+                System.out.println("deuxieme chiffre = colonne");
+                colonejouer = sc.nextInt();
+                verifierSiNegatif(colonejouer);
+
+
+            }
+            bougerPionNoir(Plateau, pionligne, pioncolonne, lignejouer, colonejouer);
             tour = 2;
             
         }
@@ -198,13 +234,28 @@ public class Main {
             System.out.println("entrer oû vous voulez jouer");
 
             System.out.println("premier chiffre = ligne");
+            lignejouer = sc.nextInt();
+            verifierSiNegatif(lignejouer);
+
+            System.out.println("deuxieme chiffre = colonne");
             colonejouer = sc.nextInt();
             verifierSiNegatif(colonejouer);
 
-            System.out.println("deuxieme chiffre = colonne");
-            lignejouer = sc.nextInt();
-            verifierSiNegatif(lignejouer);
-            bougerPionblanc(Plateau ,pionligne, pioncolonne ,colonejouer , lignejouer  );
+             while  ( Plateau[pionligne][pioncolonne] == 2) {
+                System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
+                System.out.println("entrer oû vous voulez jouer");
+
+                System.out.println("premier chiffre = ligne");
+                lignejouer = sc.nextInt();
+                verifierSiNegatif(lignejouer);
+
+                System.out.println("deuxieme chiffre = colonne");
+                colonejouer = sc.nextInt();
+                verifierSiNegatif(colonejouer);
+
+
+            }
+            bougerPionblanc(Plateau, pionligne, pioncolonne, lignejouer, colonejouer); 
             tour = 1;
 
         }
@@ -212,7 +263,7 @@ public class Main {
     
 
     }
-    public static void bougerPionNoir(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
+    public static void bougerPionNoir(int Plateau[][], int pionlignejouer, int pioncolonnejouer, int lignejouer, int colonejouer) {
 
         if(lignejouer == 9 && colonejouer == 9){ // verifie si il est en 9 9 si 9 9 alors il verifie que si il y a un 1 sur le 8 8 pour pas que le
             if(Plateau[lignejouer-1][colonejouer-1] == 1){
@@ -262,7 +313,7 @@ public class Main {
         }
     }
 
-    public static void bougerPionblanc(int Plateau[][] , int pioncolonnejouer, int pionlignejouer, int colonejouer, int lignejouer){
+    public static void bougerPionblanc(int Plateau[][], int pionlignejouer, int pioncolonnejouer, int lignejouer, int colonejouer) {
 
         if(lignejouer == 9 && colonejouer == 9){ // verifie si il est en 9 9 si 9 9 alors il verifie que si il y a un 1 sur le 8 8 pour pas que le
             if(Plateau[lignejouer-1][colonejouer-1] == 2){
@@ -295,7 +346,7 @@ public class Main {
             }
         }
         else if (Plateau[lignejouer+1][colonejouer-1] == 2 ||Plateau[lignejouer+1][colonejouer+1] == 2 ){
-            if ((colonejouer+1 == pioncolonnejouer || colonejouer - 1 == pioncolonnejouer) && pionlignejouer == lignejouer-1  ){
+             if ((colonejouer + 1 == pioncolonnejouer || colonejouer - 1 == pioncolonnejouer) && pionlignejouer == lignejouer + 1){
                 Plateau[lignejouer][colonejouer] = 2 ;
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
@@ -315,32 +366,34 @@ public class Main {
 
     }
 
-    public static boolean gagner(int Plateau[][]){
-        boolean gagnerNoir = true;
-        boolean gagnerBlanc = true;
+    public static int gagner(int Plateau[][]){
+       
+        int gagnerNoir = 1;
+        int gagnerBlanc = 2;
 
         for (int ligne = 0; ligne < Plateau.length; ligne++) {
             for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
-                if (Plateau[ligne][colonne] == 1) {
-                    gagnerBlanc = false;
+                if (Plateau[ligne][colonne] == 1|| Plateau[ligne][colonne] == 11) {
+                  gagnerBlanc = 0;
                 }
               
 
-                if (Plateau[ligne][colonne] == 2) {
-                    gagnerNoir = false;
+                if (Plateau[ligne][colonne] == 2|| Plateau[ligne][colonne] == 22 ) {
+                     gagnerNoir = 0;
                 }
                 
             }
         }
-       return gagnerNoir && gagnerBlanc; 
+       if (gagnerNoir == 1) {
+            return 1; // Victoire des noirs
+        } else if (gagnerBlanc == 2) {
+            return 2; // Victoire des blancs
+        } else {
+            return 0; // Partie toujours en cours
+        }
     }
 
-    public static boolean caseOccupe(int Plateau[][], int ligne, int colonne) {
-        if (Plateau[ligne][colonne] == 1 || Plateau[ligne][colonne] == 2) {
-            return true;
-        }
-        return false;
-    }
+
 
 
 }
