@@ -26,9 +26,9 @@ public class afficherPlateauProgramme {
 
                 } else if (Plateau[ligne][colonne] == 2) { // si il voit un piont avec 2 il le nais en blanc
                     System.out.print(blanc + Plateau[ligne][colonne] + "  " + RESET);
-
+                    // affichage des fonds beige et maron du plateau
                 } else if (ligne % 2 == 0) {
-
+                    
                     if (colonne % 2 == 0) {
 
                         System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
