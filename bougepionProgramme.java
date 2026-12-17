@@ -58,6 +58,7 @@ public class bougepionProgramme {
 
 
             }
+            
            BougerPionNoirProgramme.bougerPionNoir(Plateau, pionligne, pioncolonne, lignejouer, colonejouer);
             tour = 2;
             
