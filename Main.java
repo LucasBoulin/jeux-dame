@@ -1,12 +1,7 @@
 import java.util.Scanner;
 
 public class Main {
-    public static final String RESET = "\u001B[0m";
-    public static final String brown = "\u001B[38;5;94m";
-    public static final String beige = "\u001B[38;5;137m";
-    public static final String noir = "\u001B[0m";
-    public static final String blanc = "\u001B[97m";
-    public static final String bleu = "\u001B[34m";
+  
 
     public static void main(String[] args) {
         int Plateau[][];
