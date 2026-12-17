@@ -13,6 +13,7 @@ public class Main {
         System.out.println("si 2 = pions blanc et si 22 = dame blanc ");
         System.out.println("------------------------------");
         reglejeuProgramme.reglejeu();
+        System.out.println("------------------------------");
         
         pionsdebutProgramme.pionsdebut(Plateau);
         afficherPlateauProgramme.affichagePlateau(Plateau);

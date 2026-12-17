@@ -44,7 +44,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-            while  ( Plateau[pionligne][pioncolonne] == 1) {
+            while  ( Plateau[lignejouer][colonejouer] == 1) {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 System.out.println("entrer oû vous voulez jouer");
 
@@ -89,7 +89,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-             while  ( Plateau[pionligne][pioncolonne] == 2) {
+             while  ( Plateau[lignejouer][colonejouer] == 2) {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 System.out.println("entrer oû vous voulez jouer");
 
