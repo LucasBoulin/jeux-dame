@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class bougepionProgramme {
         public static void bougepion(int Plateau[][], int tour ){
         Scanner sc = new Scanner(System.in);
-        int pionligne, pioncolonne, colonejouer, lignejouer;
+        int pionligne = 0, pioncolonne = 0, colonejouer = 0, lignejouer = 0;
        
         System.out.println("entrer le pion que vous jouer : ");
 
@@ -49,7 +49,7 @@ public class bougepionProgramme {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
-
+                return;
 
             }
 
@@ -88,7 +88,7 @@ public class bougepionProgramme {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
-
+                return;
 
 
             }
