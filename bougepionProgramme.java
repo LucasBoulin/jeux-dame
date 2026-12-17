@@ -19,7 +19,7 @@ public class bougepionProgramme {
 
         if (tour == 1) {
             int pion = Plateau[pionligne][pioncolonne];
-            System.out.println(pion);
+            
             while (pion != 1) {
                 System.out.println("Réessayer, Tour aux noirs");
                 System.out.println("entrer le pion que vous jouer : ");
@@ -45,7 +45,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-            if  ( Plateau[lignejouer][colonejouer] == 1) {
+            if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 1)== true)  {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
@@ -59,7 +59,7 @@ public class bougepionProgramme {
         }
         else if (tour == 2) {
             int pion = Plateau[pionligne][pioncolonne];
-            System.out.println(pion);
+            
             while (pion != 2) {
                 System.out.println("Réessayer, Tour aux blancs");
 
@@ -84,7 +84,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-             if  ( Plateau[lignejouer][colonejouer] == 2) {
+             if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 2)== true)  {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
