@@ -12,6 +12,8 @@ public class Main {
         System.out.println("si 1 = pions bleu  et si 11 = dame noir ");
         System.out.println("si 2 = pions blanc et si 22 = dame blanc ");
         System.out.println("------------------------------");
+        reglejeuProgramme.reglejeu();
+        
         pionsdebutProgramme.pionsdebut(Plateau);
         afficherPlateauProgramme.affichagePlateau(Plateau);
         
