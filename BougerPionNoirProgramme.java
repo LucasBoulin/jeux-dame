@@ -8,7 +8,7 @@ public class BougerPionNoirProgramme {
             }
             else {
                 System.out.println("ERREUR");
-                bougepion(Plateau, 1 );
+                bougepionProgramme.bougepion(Plateau, 1 );
             }
         }
         else if(lignejouer == 0 && colonejouer == 0){
@@ -18,7 +18,7 @@ public class BougerPionNoirProgramme {
             }
             else {
                 System.out.println("ERREUR");
-                bougepion(Plateau, 1 );
+                bougepionProgramme.bougepion(Plateau, 1 );
             }
         }
         else if (lignejouer == 0) {
@@ -28,7 +28,7 @@ public class BougerPionNoirProgramme {
             }
             else {
                 System.out.println("ERREUR");
-                bougepion(Plateau, 1 );
+                bougepionProgramme.bougepion(Plateau, 1 );
             }
         }
         else if (Plateau[lignejouer-1][colonejouer-1] == 1 ||Plateau[lignejouer-1][colonejouer+1] == 1 ){
@@ -38,7 +38,7 @@ public class BougerPionNoirProgramme {
             }
             else {
                 System.out.println("ERREUR");
-                bougepion(Plateau, 1 );
+                bougepionProgramme.bougepion(Plateau, 1 );
             }
 
 
