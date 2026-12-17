@@ -25,10 +25,10 @@ public class afficherPlateauProgramme {
                      System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
 
                 } else if (Plateau[ligne][colonne] == 2) { // si il voit un piont avec 2 il le nais en blanc
-                      System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
+                    System.out.print(blanc + Plateau[ligne][colonne] + "  " + RESET);
 
                 } else if (ligne % 2 == 0) {
-
+                    
                     if (colonne % 2 == 0) {
 
                         System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
