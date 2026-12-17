@@ -12,7 +12,7 @@ public class afficherPlateauProgramme {
         System.out.print("   ");
         for (int i = 0 ; i < Plateau.length ; i++ ) {
 
-            System.out.print(i+"  ");
+            System.out.print(" " + i+" ");
         }
         System.out.println();
         for (int ligne = 0; ligne < Plateau.length; ligne++) {
