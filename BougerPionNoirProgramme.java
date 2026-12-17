@@ -11,8 +11,19 @@ public class BougerPionNoirProgramme {
                 bougepionProgramme.bougepion(Plateau, 1 );
             }
         }
+        else if (colonejouer == 0 ){
+            if(Plateau[lignejouer-1][colonejouer+1] == 1 ){
+                Plateau[lignejouer][colonejouer] = 1 ;
+                Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
+            }
+            else {
+                System.out.println("ERREUR");
+                bougepionProgramme.bougepion(Plateau, 1 );
+            }
+
+        }
         else if(pioncolonnejouer == 9){
-            if(Plateau[pionlignejouer-1][pioncolonnejouer+1]== 1){
+            if(Plateau[lignejouer-1][colonejouer-1]== 1){
                 Plateau[lignejouer][colonejouer] = 1 ;
                 Plateau[pionlignejouer][pioncolonnejouer] = 0 ;
             }
@@ -23,6 +34,7 @@ public class BougerPionNoirProgramme {
             }
 
         }
+        
 
         else if((lignejouer == 0 && colonejouer == 0)|| pioncolonnejouer == 0){
             if(Plateau[pionlignejouer+1][pioncolonnejouer+1] == 1){

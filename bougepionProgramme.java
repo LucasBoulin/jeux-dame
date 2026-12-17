@@ -22,6 +22,7 @@ public class bougepionProgramme {
             System.out.println(pion);
             while (pion != 1) {
                 System.out.println("Réessayer, Tour aux noirs");
+                System.out.println("entrer le pion que vous jouer : ");
 
                 System.out.println("premier chiffre = ligne");
                 pionligne = sc.nextInt();
@@ -44,21 +45,14 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-            while  ( Plateau[lignejouer][colonejouer] == 1) {
+            if  ( Plateau[lignejouer][colonejouer] == 1) {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
-                System.out.println("entrer oû vous voulez jouer");
-
-                System.out.println("premier chiffre = ligne");
-                lignejouer = sc.nextInt();
-                verifierSiNegatifProgramme.verifierSiNegatif(lignejouer);
-
-                System.out.println("deuxieme chiffre = colonne");
-                colonejouer = sc.nextInt();
-                verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
+                
+                bougepionProgramme.bougepion(Plateau, 1 );
 
 
             }
-            
+
            BougerPionNoirProgramme.bougerPionNoir(Plateau, pionligne, pioncolonne, lignejouer, colonejouer);
             tour = 2;
             
@@ -90,17 +84,11 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-             while  ( Plateau[lignejouer][colonejouer] == 2) {
+             if  ( Plateau[lignejouer][colonejouer] == 2) {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
-                System.out.println("entrer oû vous voulez jouer");
+                
+                bougepionProgramme.bougepion(Plateau, 1 );
 
-                System.out.println("premier chiffre = ligne");
-                lignejouer = sc.nextInt();
-                verifierSiNegatifProgramme.verifierSiNegatif(lignejouer);
-
-                System.out.println("deuxieme chiffre = colonne");
-                colonejouer = sc.nextInt();
-                verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
 
             }
