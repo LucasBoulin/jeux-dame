@@ -31,21 +31,22 @@ public class afficherPlateauProgramme {
                     
                     if (colonne % 2 == 0) {
 
-                        System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
+                        System.out.print(brown + "   " + RESET);
 
                     } else {
-                        System.out.print(beige + Plateau[ligne][colonne] + "  " + RESET);
+                        System.out.print(beige + "   " + RESET);
                     }
 
                 } else {
                     if (colonne % 2 == 0) {
-                        System.out.print(beige + Plateau[ligne][colonne] + "  " + RESET);
+                        System.out.print(beige + "   " + RESET);
 
                     } else {
-                        System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
+                        System.out.print(brown + "   " + RESET);
                     }
                 }
-
+                if (Plateau[ligne][colonne] == 0) {
+                }
             }
 
             System.out.println();
