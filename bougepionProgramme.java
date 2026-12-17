@@ -4,7 +4,7 @@ public class bougepionProgramme {
         public static void bougepion(int Plateau[][], int tour ){
         Scanner sc = new Scanner(System.in);
         int pionligne, pioncolonne, colonejouer, lignejouer;
-
+        
         System.out.println("entrer le pion que vous jouer : ");
 
         System.out.println("premier chiffre = ligne");
@@ -15,11 +15,7 @@ public class bougepionProgramme {
         pioncolonne =  sc.nextInt();
         verifierSiNegatifProgramme.verifierSiNegatif(pioncolonne);
 
-        if (Plateau[pionligne][pioncolonne] == 1 || Plateau[pionligne][pioncolonne] == 2) {
-            
-        }
-
-        
+    
 
         if (tour == 1) {
             int pion = Plateau[pionligne][pioncolonne];
@@ -107,6 +103,7 @@ public class bougepionProgramme {
 
 
             }
+
             BougerPionBlancProgramme.bougerPionblanc(Plateau, pionligne, pioncolonne, lignejouer, colonejouer); 
             tour = 1;
 

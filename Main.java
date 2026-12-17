@@ -15,7 +15,7 @@ public class Main {
         System.out.println("------------------------------");
         pionsdebutProgramme.pionsdebut(Plateau);
         afficherPlateauProgramme.affichagePlateau(Plateau);
-
+        
         while (gagnerProgramme.gagner(Plateau) == 0) {
             bougepionProgramme.bougepion(Plateau, tour);
             afficherPlateauProgramme.affichagePlateau(Plateau);
