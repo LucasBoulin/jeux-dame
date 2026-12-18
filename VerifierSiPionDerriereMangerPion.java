@@ -1,6 +1,10 @@
 public class VerifierSiPionDerriereMangerPion {
-    public static boolean DerriereMangerPion (int Plateau[][], int tour ,int pionlignejouer, int pioncolonnejouer, int lignejouer, int colonejouer) {
-        if()
+    
+    
+    public static boolean MangerPions (int Plateau[][], int tour, int pionlignejouer, int pioncolonnejouer) {
+        if (mangerPion.verifierPionACoter(Plateau, tour, pionlignejouer, pioncolonnejouer) ) {
+            
+        }
         return false;
     }
 }
