@@ -22,9 +22,9 @@ public class mangerPion {
       }
     return false;
   }
-  public static void mangerLePion(int Plateau[][],int tour, int ligneDepart, int colonneDepart) {
+  public static void mangerLePion(int Plateau[][],int tour, int ligneDepart, int colonneDepart, int ligneArrivee, int colonneArrivee) {
     if (mangerPion.verifierPionACote(Plateau, tour, ligneDepart, colonneDepart)) {
-      int[][] Plateau[ligneDepart + 1][colonneDepart + 1];
+      
       switch(diag) {
         case 1: 
       }
