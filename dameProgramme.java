@@ -14,7 +14,12 @@ public class dameProgramme {
     public static boolean dameDeplacementautorise (int Plateau[][], int ligneDepart, int colonneDepart, int ligneArrivee, int colonneArrivee) {
 
         //TODO : vérifier qu'on est sur un diagonale ou une ligne
+        boolean colonne = false ;
 
+        if (ligneDepart +colonneDepart  == ligneArrivee + colonneArrivee) {
+            colonne = true;
+        }
+       
 
 
         int directionLigne , directionColonne; // valeurs : -1, 0, 1
@@ -36,8 +41,8 @@ public class dameProgramme {
 
 
         //TODO : vérifier que la voie est libre (pas de pion sur le chemin)
-
-        for (int i = 0  )
+        while 
+        
 
 
 
