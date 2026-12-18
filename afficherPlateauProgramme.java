@@ -21,13 +21,20 @@ public class afficherPlateauProgramme {
 
             for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
                 
-                if (Plateau[ligne][colonne] == 1) { // si il voit un piont avec 1 il le nais en noir
+                if (Plateau[ligne][colonne] == 1 ) { // si il voit un piont avec 1 il le nais en noir
                      System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
 
-                } else if (Plateau[ligne][colonne] == 2) { // si il voit un piont avec 2 il le nais en blanc
+                } else if (Plateau[ligne][colonne] == 2 ) { // si il voit un piont avec 2 il le nais en blanc
                     System.out.print(brown + Plateau[ligne][colonne] + "  " + RESET);
 
-                } else if (ligne % 2 == 0) {
+                } else if (Plateau[ligne][colonne] == 11) { // si il voit un piont avec 11 il le nais en noir
+                    System.out.print(brown + Plateau[ligne][colonne] + " " + RESET);
+
+                }
+                else if (Plateau[ligne][colonne] == 22) { 
+                    System.out.print(brown + Plateau[ligne][colonne] + " " + RESET);
+                }
+                 else if (ligne % 2 == 0) {
                     
                     if (colonne % 2 == 0) {
 

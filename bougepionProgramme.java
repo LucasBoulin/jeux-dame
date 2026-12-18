@@ -20,7 +20,7 @@ public class bougepionProgramme {
         if (tour == 1) {
             int pion = Plateau[pionligne][pioncolonne];
             
-            while (pion != 1) {
+            while (pion != 1 || pion != 11) {
                 System.out.println("Réessayer, Tour aux noirs");
                 System.out.println("entrer le pion que vous jouer : ");
 
@@ -45,7 +45,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-            if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 1)== true)  {
+            if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 1)== true || verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 11)== true)  {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
@@ -55,12 +55,13 @@ public class bougepionProgramme {
 
            BougerPionNoirProgramme.bougerPionNoir(Plateau, pionligne, pioncolonne, lignejouer, colonejouer);
             tour = 2;
+            dameProgramme.dameVerification(Plateau, lignejouer, colonejouer, tour);
             
         }
         else if (tour == 2) {
             int pion = Plateau[pionligne][pioncolonne];
             
-            while (pion != 2) {
+            while (pion != 2 || pion != 22) {
                 System.out.println("Réessayer, Tour aux blancs");
 
                 System.out.println("premier chiffre = ligne");
@@ -84,7 +85,7 @@ public class bougepionProgramme {
             colonejouer = sc.nextInt();
             verifierSiNegatifProgramme.verifierSiNegatif(colonejouer);
 
-             if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 2)== true)  {
+             if  ( verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 2)== true || verificationPiondessusProframme.verificationPiondessu(Plateau, lignejouer, colonejouer, 22)== true)  {
                 System.out.println("Erreur, vous ne pouvez pas jouer sur un pion de votre couleur");
                 
                 bougepionProgramme.bougepion(Plateau, 1 );
@@ -95,6 +96,7 @@ public class bougepionProgramme {
 
             BougerPionBlancProgramme.bougerPionblanc(Plateau, pionligne, pioncolonne, lignejouer, colonejouer); 
             tour = 1;
+            dameProgramme.dameVerification(Plateau, lignejouer, colonejouer, tour);
 
         }
         

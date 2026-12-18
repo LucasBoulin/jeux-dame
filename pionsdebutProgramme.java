@@ -7,12 +7,12 @@ public class pionsdebutProgramme {
             for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
                 if (ligne % 2 == 0) {
                     if (colonne % 2 == 0) {
-                        Plateau[ligne][colonne] = 1;
+                        Plateau[ligne][colonne] = 11;
                     }
 
                 } else {
                     if (colonne % 2 != 0) {
-                        Plateau[ligne][colonne] = 1;
+                        Plateau[ligne][colonne] = 11;
                     }
                 }
 
@@ -24,12 +24,12 @@ public class pionsdebutProgramme {
             for (int colonne = 0; colonne < Plateau[ligne].length; colonne++) {
                 if (ligne % 2 == 0) {
                     if (colonne % 2 == 0) {
-                        Plateau[ligne][colonne] = 2;
+                        Plateau[ligne][colonne] = 22;
                     }
 
                 } else {
                     if (colonne % 2 != 0) {
-                        Plateau[ligne][colonne] = 2;
+                        Plateau[ligne][colonne] = 22;
                     }
                 }
 

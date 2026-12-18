@@ -7,13 +7,9 @@ public class Main {
         int tour = 1 ;
         Plateau = new int[10][10];
         
-        System.out.println("------------------------------");
-        System.out.println("Le jeu de dames français ");
-        System.out.println("si 1 = pions bleu  et si 11 = dame noir ");
-        System.out.println("si 2 = pions blanc et si 22 = dame blanc ");
-        System.out.println("------------------------------");
+
         reglejeuProgramme.reglejeu();
-        System.out.println("------------------------------");
+        
         
         pionsdebutProgramme.pionsdebut(Plateau);
         afficherPlateauProgramme.affichagePlateau(Plateau);
